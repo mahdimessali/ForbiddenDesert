@@ -1,113 +1,86 @@
-abstract public class Joueur {
-    private int capaciteEau;
-    private int eauActuelle
-    private int x;
-    private int y;
-    private Carte carte;
+import java.util.*;
 
-    public Joueur(Carte carte){
-        this.x=0;
-        this.y=0;
-        this.carte = carte;
-    }
-    public Joueur(int x, int y, int capaciteEau, Carte carte){
-        this.x=x;
-        this.y=y;
-        this.capaciteEau = capaciteEau;
-        this.carte = carte;
-    }
+public class Joueur {
+    private int x, y;
+    private int eau = 5;
+    private Modele modele;
+    private List<Piece> inventaire = new ArrayList<>();
+    private Role role = Role.NORMAL;
 
-    //getters
-    public int getX() {
-        return x;
-    }
-    public int getY(){
-        return this.y;
-    }
-    public int getCapaciteEau(){
-        return this.capaciteEau;
-    }
-    public int getEauActuelle(){
-        return this.eauActuelle;
-    }
-
-    //settes
-    public void setX(int x){
-        this.x=x;
-    }
-    public void setY(int y){
+    public Joueur(int x, int y, Modele m) {
+        this.x = x;
         this.y = y;
-    }
-    public void setCapaciteEau(int newCapacite){
-        this.capaciteEau = newCapacite;
-    }
-    public void setEauActuelle(int newniveau){
-        this.eauActuelle = newniveau;
+        this.modele = m;
     }
 
-    //methodes
+    public void seDeplacer(Direction d) {
+        int nx = x, ny = y;
 
-    public void boire(int goutte){
-        if(this.eauActuelle <  this.capaciteEau){
-            this.eauActuelle += goutte;
-            if(this.eauActuelle > this.capaciteEau ) {
-                this.eauActuelle = this.capaciteEau;
+        switch (d) {
+            case haut -> nx--;
+            case bas -> nx++;
+            case gauche -> ny--;
+            case droite -> ny++;
+        }
+
+        if (modele.estValide(nx, ny) && !modele.getCase(nx, ny).estBloquee()) {
+            x = nx;
+            y = ny;
+        }
+    }
+
+
+
+    public void explorer(List<Joueur> joueurs) {
+        Case c = modele.getCase(x, y);
+        c.explorer();
+
+        if (c.getZone() == Zone.oasis && !c.estMirage()) {
+            for (Joueur j : joueurs) {
+                if (j.getX() == x && j.getY() == y) {
+                    j.gagnerEau(2);
+                }
             }
         }
     }
+    public void gagnerEau(int q) {
+        eau = Math.min(5, eau + q);
+    }
+    public void creuser() {
+        Case c = modele.getCase(x, y);
 
-    public boolean seDeplacerADroite(){
-        if(this.x < this.carte.getNbColonnes()) {
-            this.x++;
-            return true;
-        }
-        else{
-            System.out.println("Deplacemnt A droite non possible");
-            return false;
+        if (role == Role.ARCHEOLOGUE) {
+            c.retireSable();
+            c.retireSable();
+        } else {
+            c.retireSable();
         }
     }
 
-    public boolean seDeplacerAGauche(){
-        if(this.x > 0){
-            this.x -=1;
-            return true;
-        }
-        else{
-            System.out.println("Deplacement A Gauche impossible");
-            return false;
-        }
+    public void perdreEau(int q) {
+        eau -= q;
+        System.out.println("Eau restante : " + eau);
     }
 
-    public boolean seDeplacerEnBas(){
-        if(this.y < this.carte.getNbLignes()){
-            this.y ++;
-            return true;
-        }
-        else{
-            System.out.println('Deplacmeent en Bas impossible ');
-            return false;
-        }
+    public boolean estMort() {
+        return eau <= 0;
     }
 
-    public boolean seDeplacerenHaut(){
-        if(this.y > 0){
-            this.y -=1;
-            return true;
-        }
-        else{
-            System.out.println("Deplacment nHaut impossible");
-            return false;
+    public int getX() { return x; }
+    public int getY() { return y; }
+    public List<Piece> getInventaire() {
+        return inventaire;
+    }
+    public void ramasserPiece() {
+        Case c = modele.getCase(x, y);
+
+        if (c.aPiece()) {
+            inventaire.add(c.getPiece());
+            c.ramasserPiece();
+            System.out.println("Pièce récupérée !");
         }
     }
-
-    public void desabler(){
-        Case c = this.carte.getCase(int x, int y);
-        if(c.contienSable()){
-            c.sable -=1;
-        }else{
-            //lever une excetion
-        }
-    }
-
 
 }
+
+

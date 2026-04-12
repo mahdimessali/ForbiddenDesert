@@ -1,11 +1,16 @@
+import java.util.*;
 public class Jeu {
     public static void main(String[] args) {
         Modele modele = new Modele();
-        for (int i = 0; i < modele.longeur; i++) {
-            for (int j = 0; j < modele.largeur; j++) {
-                modele.infoCase(i,j);
-            }
-        }
-        modele.quantiteSable();
+
+        List<Joueur> joueurs = new ArrayList<>();
+        joueurs.add(new Joueur(2,2,modele));
+        joueurs.add(new Joueur(2,2,modele));
+
+        Controleur c = new Controleur(modele, joueurs);
+
+        new Vue(modele, joueurs, c);
+
+        System.out.println("Jeu lancé !");
     }
 }
