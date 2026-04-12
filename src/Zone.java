@@ -6,7 +6,6 @@ public enum Zone {
     oasis,
     pieceMachine,
     tunnel;
-
     public String nomZone() {
         switch (this) {
             case neutre -> {return "Au plein milieu du désert...";}
@@ -19,6 +18,7 @@ public enum Zone {
             default -> {return "zone non identifié (ERREUR)";}
         }
     }
+
     @Override
     public String toString() { return nomZone(); }
 }

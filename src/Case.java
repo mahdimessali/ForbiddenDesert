@@ -3,7 +3,7 @@ public class Case {
     private int sable;
     private Zone zone;
     private boolean exploree;
-    private Piece piece; // null si pas de pièce
+    private Piece piece;
     private boolean mirage = false;
 
     public Case(int l, int c, Zone z) {
@@ -28,15 +28,12 @@ public class Case {
         return sable >= 2 || zone == Zone.oeil;
     }
 
-
     public Zone getZone() { return zone; }
 
     @Override
     public String toString() {
         return "Case (" + lig + "," + col + ") [" + zone + "] sable=" + sable;
     }
-
-
 
     public boolean aPiece() {
         return piece != null;
@@ -54,15 +51,14 @@ public class Case {
         this.piece = null;
     }
 
+    public void setMirage(boolean b) {
+        this.mirage = b;
+    }
 
+    public boolean estMirage() {
+        return mirage;
+    }
 
-public void setMirage(boolean b) {
-    this.mirage = b;
-}
-
-public boolean estMirage() {
-    return mirage;
-}
     public void explorer() {
         this.exploree = true;
     }

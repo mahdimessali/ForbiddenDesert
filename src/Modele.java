@@ -1,7 +1,6 @@
 import java.util.List;
 import java.util.Observable;
 import java.util.*;
-
 public class Modele extends Observable {
     protected final int longeur = 5, largeur = 5;
     private Case[][] terrain;
@@ -10,7 +9,6 @@ public class Modele extends Observable {
 
     public Modele() {
         terrain = new Case[longeur][largeur];
-
         for (int i = 0; i < longeur; i++) {
             for (int j = 0; j < largeur; j++) {
                 terrain[i][j] = new Case(i, j, Zone.neutre);
@@ -18,13 +16,13 @@ public class Modele extends Observable {
         }
 
         terrain[2][2] = new Case(2, 2, Zone.oeil);
-        // l'initialisation du sable
-        int[][] positions= {{0,2}, {1,1}, {1,3}, {2,0}, {2,4}, {3,1}, {3,3}, {4,2} };
 
+        int[][] positions= {{0,2}, {1,1}, {1,3}, {2,0}, {2,4}, {3,1}, {3,3}, {4,2} };
         for(int[] pos : positions){
             terrain[pos[0]][pos[1]].ajouteSable();
             sableTotal++;
         }
+
         terrain[0][0].setPiece(Piece.MOTEUR);
         terrain[0][4].setPiece(Piece.HELICE);
         terrain[4][0].setPiece(Piece.GOUVERNAIL);
@@ -69,7 +67,6 @@ public class Modele extends Observable {
         int y = pos[1];
 
         for (int i = 0; i < force; i++) {
-
             int nx = x;
             int ny = y;
 
@@ -83,13 +80,11 @@ public class Modele extends Observable {
             if (!estValide(nx, ny)) return;
 
             Case cible = terrain[nx][ny];
-
             if (cible.getSable() < 2) {
                 cible.ajouteSable();
                 sableTotal++;
             }
 
-            // déplacement de l’œil
             terrain[x][y] = new Case(x, y, Zone.neutre);
             terrain[nx][ny] = new Case(nx, ny, Zone.oeil);
 
@@ -97,6 +92,7 @@ public class Modele extends Observable {
             y = ny;
         }
     }
+
     public void vagueChaleur(List<Joueur> joueurs) {
         for (Joueur j : joueurs) {
             j.perdreEau(1);
@@ -120,27 +116,21 @@ public class Modele extends Observable {
     public int getNiveauTempete() {
         return niveauTempete;
     }
+
     public boolean estGagne(List<Joueur> joueurs) {
-
-        // vérifier que toutes les pièces sont récupérées
         Set<Piece> toutes = new HashSet<>();
-
         for (Joueur j : joueurs) {
             toutes.addAll(j.getInventaire());
         }
 
         if (toutes.size() != 4) return false;
 
-        // vérifier position piste
         for (Joueur j : joueurs) {
             Case c = getCase(j.getX(), j.getY());
-
             if (c.getZone() != Zone.decollage || c.getSable() > 0)
                 return false;
         }
 
         return true;
     }
-
-
 }

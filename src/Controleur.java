@@ -1,9 +1,7 @@
 import javax.swing.*;
 import java.awt.event.*;
 import java.util.*;
-
 public class Controleur implements KeyListener {
-
     private Modele modele;
     private List<Joueur> joueurs;
     private int joueurCourant = 0;
@@ -20,7 +18,6 @@ public class Controleur implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-
         if (actions <= 0) return;
 
         switch (e.getKeyCode()) {
@@ -28,19 +25,16 @@ public class Controleur implements KeyListener {
             case KeyEvent.VK_DOWN -> current().seDeplacer(Direction.bas);
             case KeyEvent.VK_LEFT -> current().seDeplacer(Direction.gauche);
             case KeyEvent.VK_RIGHT -> current().seDeplacer(Direction.droite);
-
             case KeyEvent.VK_C -> current().creuser();
             case KeyEvent.VK_E -> current().explorer(joueurs);
             case KeyEvent.VK_R -> current().ramasserPiece();
         }
 
         actions--;
-
         if (actions == 0) finTour();
     }
 
     public void finTour() {
-
         actionsTempete();
 
         if (modele.estPerdu(joueurs)) {
@@ -59,11 +53,9 @@ public class Controleur implements KeyListener {
 
     private void actionsTempete() {
         Random r = new Random();
-
         int nbActions = (int) modele.getNiveauTempete();
 
         for (int i = 0; i < nbActions; i++) {
-
             int type = r.nextInt(3);
 
             if (type == 0) {
@@ -80,5 +72,4 @@ public class Controleur implements KeyListener {
 
     public void keyReleased(KeyEvent e) {}
     public void keyTyped(KeyEvent e) {}
-
 }
