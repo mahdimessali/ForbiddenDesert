@@ -17,7 +17,7 @@ public class Modele extends Observable {
             }
         }
 
-        // TUNNELS (OBLIGATOIRE SINON BUG)
+        // TUNNELS
         terrain[1][2].setZone(Zone.tunnel);
         terrain[4][4].setZone(Zone.tunnel);
 
