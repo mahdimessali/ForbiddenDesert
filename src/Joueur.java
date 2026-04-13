@@ -13,35 +13,45 @@ public class Joueur {
     }
 
     public void seDeplacer(Direction d) {
+
         int nx = x, ny = y;
+
         switch (d) {
             case haut -> nx--;
             case bas -> nx++;
             case gauche -> ny--;
             case droite -> ny++;
         }
-        if (modele.estValide(nx, ny) && !modele.getCase(nx, ny).estBloquee()) {
-            x = nx;
-            y = ny;
-        }
+
+        if (!modele.estValide(nx, ny)) return;
+        if (modele.getCase(nx, ny).estBloquee()) return;
+
+        x = nx;
+        y = ny;
+
         Case c = modele.getCase(x, y);
+
+        // ---------------- TUNNEL ----------------
         if (c.getZone() == Zone.tunnel) {
-            // téléportation simple vers autre tunnel
-            for (int i = 0; i < 5; i++) {
-                for (int j = 0; j < 5; j++) {
-                    Case c2 = modele.getCase(i, j);
-                    if (c2 != c && c2.estTunnel()) {
-                        x = i;
-                        y = j;
-                        return;
-                    }
+
+            List<Case> tunnels = modele.getTunnels();
+
+            if (tunnels.size() < 2) return;
+
+            for (Case t : tunnels) {
+                if (t.getLig() != x || t.getCol() != y) {
+                    x = t.getLig();
+                    y = t.getCol();
+                    return;
                 }
             }
         }
     }
-
     public void explorer(List<Joueur> joueurs) {
         Case c = modele.getCase(x, y);
+
+        if (c.estExploree()) return;
+
         c.explorer();
 
         if (c.getZone() == Zone.oasis && !c.estMirage()) {
@@ -65,6 +75,7 @@ public class Joueur {
             modele.enleverSable(x, y);
         }
 
+        // bonus archéologue : peut creuser 2 fois
         if (role == Role.ARCHEOLOGUE && c.getSable() > 0) {
             c.retireSable();
             modele.enleverSable(x, y);

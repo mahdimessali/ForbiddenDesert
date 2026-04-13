@@ -1,35 +1,29 @@
-import java.util.Random;
-
 public class Case {
     private final int lig, col;
     private int sable;
     private Zone zone;
-    private boolean exploree;
-    private Piece piece;
+
+    private boolean exploree = false;
     private boolean mirage = false;
-    private boolean tunnelLie = false;
+
+    private Piece piece;
 
     public Case(int l, int c, Zone z) {
         this.lig = l;
         this.col = c;
         this.zone = z;
         this.sable = 0;
-        this.exploree = false;
     }
 
     public int getLig() { return lig; }
     public int getCol() { return col; }
+
     public int getSable() { return sable; }
-    public boolean estTunnel() {
-        return zone == Zone.tunnel;
-    }
 
     public void ajouteSable() { sable++; }
 
     public void retireSable() {
-        if (sable > 0) {
-            sable--;
-        }
+        if (sable > 0) sable--;
     }
 
     public boolean estBloquee() {
@@ -38,10 +32,9 @@ public class Case {
 
     public Zone getZone() { return zone; }
 
-    @Override
-    public String toString() {
-        return "Case (" + lig + "," + col + ") [" + zone + "] sable=" + sable;
-    }
+    public void setZone(Zone z) { this.zone = z; }
+
+    // ---------------- PIECES ----------------
 
     public boolean aPiece() {
         return piece != null;
@@ -59,22 +52,22 @@ public class Case {
         this.piece = null;
     }
 
-    public void setMirage(boolean b) {
-        this.mirage = b;
+    // ---------------- EXPLORATION ----------------
+
+    public boolean estExploree() {
+        return exploree;
+    }
+
+    public void explorer() {
+        if (exploree) return;
+        exploree = true;
     }
 
     public boolean estMirage() {
         return mirage;
     }
 
-    public void explorer() {
-        this.exploree = true;
-
-        if (zone == Zone.oasis && !mirage) {
-            mirage = false;
-        }
-    }
-    public void setZone(Zone z) {
-        this.zone = z;
+    public void setMirage(boolean m) {
+        this.mirage = m;
     }
 }
