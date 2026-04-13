@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class Case {
     private final int lig, col;
     private int sable;
@@ -5,6 +7,7 @@ public class Case {
     private boolean exploree;
     private Piece piece;
     private boolean mirage = false;
+    private boolean tunnelLie = false;
 
     public Case(int l, int c, Zone z) {
         this.lig = l;
@@ -17,11 +20,16 @@ public class Case {
     public int getLig() { return lig; }
     public int getCol() { return col; }
     public int getSable() { return sable; }
+    public boolean estTunnel() {
+        return zone == Zone.tunnel;
+    }
 
     public void ajouteSable() { sable++; }
 
     public void retireSable() {
-        if (sable > 0) sable--;
+        if (sable > 0) {
+            sable--;
+        }
     }
 
     public boolean estBloquee() {
@@ -61,5 +69,12 @@ public class Case {
 
     public void explorer() {
         this.exploree = true;
+
+        if (zone == Zone.oasis && !mirage) {
+            mirage = false;
+        }
+    }
+    public void setZone(Zone z) {
+        this.zone = z;
     }
 }

@@ -1,7 +1,9 @@
 import javax.swing.*;
 import java.awt.event.*;
 import java.util.*;
+
 public class Controleur implements KeyListener {
+
     private Modele modele;
     private List<Joueur> joueurs;
     private int joueurCourant = 0;
@@ -20,6 +22,8 @@ public class Controleur implements KeyListener {
     public void keyPressed(KeyEvent e) {
         if (actions <= 0) return;
 
+        boolean actionEffectuee = true;
+
         switch (e.getKeyCode()) {
             case KeyEvent.VK_UP -> current().seDeplacer(Direction.haut);
             case KeyEvent.VK_DOWN -> current().seDeplacer(Direction.bas);
@@ -28,23 +32,28 @@ public class Controleur implements KeyListener {
             case KeyEvent.VK_C -> current().creuser();
             case KeyEvent.VK_E -> current().explorer(joueurs);
             case KeyEvent.VK_R -> current().ramasserPiece();
+            default -> actionEffectuee = false;
         }
 
-        actions--;
-        if (actions == 0) finTour();
+        if (actionEffectuee) {
+            actions--;
+            modele.notifyChange();
+
+            if (actions == 0) finTour();
+        }
     }
 
     public void finTour() {
         actionsTempete();
 
         if (modele.estPerdu(joueurs)) {
-            System.out.println("PERDU !");
+            JOptionPane.showMessageDialog(null, "PERDU !");
             System.exit(0);
         }
 
         if (modele.estGagne(joueurs)) {
-            System.out.println("GAGNÉ !");
             JOptionPane.showMessageDialog(null, "GAGNÉ !");
+            System.exit(0);
         }
 
         joueurCourant = (joueurCourant + 1) % joueurs.size();
@@ -60,16 +69,17 @@ public class Controleur implements KeyListener {
 
             if (type == 0) {
                 modele.tempeteSouffle(Direction.values()[r.nextInt(4)], 1 + r.nextInt(3));
-            }
-            else if (type == 1) {
+            } else if (type == 1) {
                 modele.vagueChaleur(joueurs);
-            }
-            else {
+            } else {
                 modele.tempeteAugmente();
             }
         }
     }
 
+    @Override
     public void keyReleased(KeyEvent e) {}
+
+    @Override
     public void keyTyped(KeyEvent e) {}
 }

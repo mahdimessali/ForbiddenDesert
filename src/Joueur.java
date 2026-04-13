@@ -24,11 +24,26 @@ public class Joueur {
             x = nx;
             y = ny;
         }
+        Case c = modele.getCase(x, y);
+        if (c.getZone() == Zone.tunnel) {
+            // téléportation simple vers autre tunnel
+            for (int i = 0; i < 5; i++) {
+                for (int j = 0; j < 5; j++) {
+                    Case c2 = modele.getCase(i, j);
+                    if (c2 != c && c2.estTunnel()) {
+                        x = i;
+                        y = j;
+                        return;
+                    }
+                }
+            }
+        }
     }
 
     public void explorer(List<Joueur> joueurs) {
         Case c = modele.getCase(x, y);
         c.explorer();
+
         if (c.getZone() == Zone.oasis && !c.estMirage()) {
             for (Joueur j : joueurs) {
                 if (j.getX() == x && j.getY() == y) {
@@ -44,11 +59,15 @@ public class Joueur {
 
     public void creuser() {
         Case c = modele.getCase(x, y);
-        if (role == Role.ARCHEOLOGUE) {
+
+        if (c.getSable() > 0) {
             c.retireSable();
+            modele.enleverSable(x, y);
+        }
+
+        if (role == Role.ARCHEOLOGUE && c.getSable() > 0) {
             c.retireSable();
-        } else {
-            c.retireSable();
+            modele.enleverSable(x, y);
         }
     }
 

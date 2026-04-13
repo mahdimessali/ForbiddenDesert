@@ -4,8 +4,10 @@ import java.util.*;
 public class Modele extends Observable {
     protected final int longeur = 5, largeur = 5;
     private Case[][] terrain;
-    private int niveauTempete = 2;
+    private double niveauTempete = 2;
     private int sableTotal = 0;
+    private List<Runnable> listeners = new ArrayList<>();
+
 
     public Modele() {
         terrain = new Case[longeur][largeur];
@@ -37,10 +39,6 @@ public class Modele extends Observable {
         return x >= 0 && x < longeur && y >= 0 && y < largeur;
     }
 
-    public void ajouterSable(int x, int y) {
-        terrain[x][y].ajouteSable();
-    }
-
     public int[] getPositionOeil() {
         for(int i =0; i< longeur; i++){
             for(int j=0; j< largeur; j++){
@@ -67,6 +65,7 @@ public class Modele extends Observable {
         int y = pos[1];
 
         for (int i = 0; i < force; i++) {
+
             int nx = x;
             int ny = y;
 
@@ -80,13 +79,14 @@ public class Modele extends Observable {
             if (!estValide(nx, ny)) return;
 
             Case cible = terrain[nx][ny];
-            if (cible.getSable() < 2) {
-                cible.ajouteSable();
-                sableTotal++;
-            }
 
-            terrain[x][y] = new Case(x, y, Zone.neutre);
-            terrain[nx][ny] = new Case(nx, ny, Zone.oeil);
+            // sable ajouté
+            cible.ajouteSable();
+            sableTotal++;
+
+            // déplacement œil SANS recréer Case
+            terrain[x][y].setZone(Zone.neutre);
+            cible.setZone(Zone.oeil);
 
             x = nx;
             y = ny;
@@ -113,9 +113,10 @@ public class Modele extends Observable {
         return false;
     }
 
-    public int getNiveauTempete() {
+    public double getNiveauTempete() {
         return niveauTempete;
     }
+
 
     public boolean estGagne(List<Joueur> joueurs) {
         Set<Piece> toutes = new HashSet<>();
@@ -132,5 +133,27 @@ public class Modele extends Observable {
         }
 
         return true;
+    }
+
+    public void addListener(Runnable r) {
+        listeners.add(r);
+    }
+
+    public void notifyChange() {
+        for (Runnable r : listeners) {
+            r.run();
+        }
+    }
+    public void decrementerSable() {
+        sableTotal = Math.max(0, sableTotal - 1);
+    }
+    public void ajouterSable(int x, int y) {
+        terrain[x][y].ajouteSable();
+        sableTotal++;
+    }
+
+    public void enleverSable(int x, int y) {
+        terrain[x][y].retireSable();
+        sableTotal = Math.max(0, sableTotal - 1);
     }
 }
