@@ -26,10 +26,45 @@ Des énumérations sont utilisées pour organiser les types (Zone, Direction, Pi
 
 ---
 
-## Diagramme de classe : 
-https://drive.google.com/file/d/17KYG2_rfoG8lq9d2b-GBZlpRQ90EaJ6M/view?usp=drive_link
+## Diagramme de classe : classDiagram
 
----
+```mermaid
+classDiagram
+    class Jeu
+    class Modele
+    class Vue
+    class Controleur
+    class Joueur
+    class Case
+    class Piece
+    class Zone
+
+    Jeu --> Modele
+    Jeu --> Vue
+    Jeu --> Controleur
+
+    Modele --> Case
+    Case --> Zone
+    Case --> Piece
+
+    Controleur --> Joueur
+    Vue --> Joueur
+    Joueur --> Modele
+```
+
+Jeu --> Modele
+Jeu --> Vue
+Jeu --> Controleur
+
+Modele --> Case
+Case --> Zone
+Case --> Piece
+
+Controleur --> Joueur
+Joueur --> Modele
+
+Vue --> Modele
+Vue --> Joueur
 
 ## Programmatin entre binome : 
 Le projet a été réalisé en binôme avec une répartition des tâches :

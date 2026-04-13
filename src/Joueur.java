@@ -1,7 +1,7 @@
 import java.util.*;
 public class Joueur {
     private int x, y;
-    private int eau = 5;
+    private int eau = 6;
     private Modele modele;
     private List<Piece> inventaire = new ArrayList<>();
     private Role role = Role.NORMAL;
@@ -64,7 +64,7 @@ public class Joueur {
     }
 
     public void gagnerEau(int q) {
-        eau = Math.min(5, eau + q);
+        eau = Math.min(6, eau + q);
     }
 
     public void creuser() {
