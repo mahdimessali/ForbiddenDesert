@@ -5,6 +5,8 @@ public class Modele extends Observable {
     protected final int longeur = 5, largeur = 5;
     private Case[][] terrain;
     private double niveauTempete = 2;
+    private List<Runnable> listeners = new ArrayList<>();
+
 
     public Modele() {
         terrain = new Case[longeur][largeur];
@@ -18,6 +20,9 @@ public class Modele extends Observable {
         // TUNNELS (OBLIGATOIRE SINON BUG)
         terrain[1][2].setZone(Zone.tunnel);
         terrain[4][4].setZone(Zone.tunnel);
+
+        //decollage
+        terrain[0][0].setZone(Zone.decollage);
 
         // ŒIL
         terrain[2][2] = new Case(2, 2, Zone.oeil);
@@ -138,7 +143,6 @@ public class Modele extends Observable {
             j.perdreEau(1);
         }
     }
-
     public double getNiveauTempete() {
         return niveauTempete;
     }
@@ -178,7 +182,6 @@ public class Modele extends Observable {
 
     // ---------------- LISTENERS ----------------
 
-    private List<Runnable> listeners = new ArrayList<>();
 
     public void addListener(Runnable r) {
         listeners.add(r);

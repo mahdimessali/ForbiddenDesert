@@ -14,9 +14,10 @@ public class Controleur implements KeyListener {
         this.joueurs = j;
     }
 
-    private Joueur current() {
+    public Joueur current() {
         return joueurs.get(joueurCourant);
     }
+    public int getActions() {return actions;}
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -29,7 +30,7 @@ public class Controleur implements KeyListener {
             case KeyEvent.VK_DOWN -> current().seDeplacer(Direction.bas);
             case KeyEvent.VK_LEFT -> current().seDeplacer(Direction.gauche);
             case KeyEvent.VK_RIGHT -> current().seDeplacer(Direction.droite);
-            case KeyEvent.VK_C -> current().creuser();
+            case KeyEvent.VK_C ->  current().creuser();
             case KeyEvent.VK_E -> current().explorer(joueurs);
             case KeyEvent.VK_R -> current().ramasserPiece();
             default -> actionEffectuee = false;

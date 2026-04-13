@@ -53,7 +53,7 @@ public class Joueur {
         if (c.estExploree()) return;
 
         c.explorer();
-
+        System.out.println("CASE EXPLOREE : " + x + "," + y);
         if (c.getZone() == Zone.oasis && !c.estMirage()) {
             for (Joueur j : joueurs) {
                 if (j.getX() == x && j.getY() == y) {
@@ -73,9 +73,9 @@ public class Joueur {
         if (c.getSable() > 0) {
             c.retireSable();
             modele.enleverSable(x, y);
+            return;
         }
 
-        // bonus archéologue : peut creuser 2 fois
         if (role == Role.ARCHEOLOGUE && c.getSable() > 0) {
             c.retireSable();
             modele.enleverSable(x, y);
