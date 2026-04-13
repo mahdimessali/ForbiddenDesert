@@ -27,7 +27,100 @@ Des énumérations sont utilisées pour organiser les types (Zone, Direction, Pi
 ---
 
 ## Diagramme de classe : 
-https://drive.google.com/file/d/17KYG2_rfoG8lq9d2b-GBZlpRQ90EaJ6M/view?usp=drive_link
++-------------------+
+|       Jeu         |
++-------------------+
+| main()            |
++-------------------+
+          |
+          v
++-------------------+         +-------------------+         +-------------------+
+|     Modele        |<>------>|       Case        |<>------>|       Zone        |
++-------------------+         +-------------------+         +-------------------+
+| Case[][] terrain  |         | lig, col          |         | neutre            |
+| double tempete    |         | sable             |         | oeil              |
+| List listeners    |         | exploree          |         | crash             |
+| Map pièces        |         | Piece piece       |         | decollage         |
++-------------------+         | boolean mirage    |         | oasis             |
+| getCase()         |         +-------------------+         | tunnel            |
+| tempeteSouffle()  |
+| vagueChaleur()    |
+| estPerdu()        |
+| estGagne()        |
++-------------------+
+
+          |
+          |
+          v
+
++-------------------+
+|      Joueur       |
++-------------------+
+| int x, y          |
+| int eau           |
+| List inventaire   |
+| Role role         |
++-------------------+
+| seDeplacer()      |
+| explorer()        |
+| creuser()         |
+| ramasserPiece()   |
+| perdreEau()       |
++-------------------+
+          |
+          v
++-------------------+
+|     Piece         |
++-------------------+
+| MOTEUR            |
+| HELICE            |
+| GOUVERNAIL        |
+| CAPTEUR           |
++-------------------+
+
+          |
+          v
++-------------------+
+|   Controleur      |
++-------------------+
+| int joueurCourant |
+| int actions       |
++-------------------+
+| keyPressed()      |
+| finTour()         |
+| actionsTempete()  |
++-------------------+
+
+          |
+          v
++-------------------+
+|       Vue         |
++-------------------+
+| JFrame            |
+| List joueurs      |
+| DessinPanel       |
++-------------------+
+| paintComponent()  |
++-------------------+
+
+          |
+          v
++-------------------+
+|     Direction     |
++-------------------+
+| haut              |
+| bas               |
+| gauche            |
+| droite            |
++-------------------+
+
++-------------------+
+|       Role        |
++-------------------+
+| NORMAL            |
+| ARCHEOLOGUE       |
+| EXPLORATEUR       |
++-------------------+
 
 ---
 
