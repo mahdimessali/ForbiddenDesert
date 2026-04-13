@@ -78,7 +78,7 @@ La collaboration s’est faite avec des échanges réguliers pour assurer la coh
 
 ---
 
-## Tets : 
+## Tests : 
 Plusieurs tests ont été réalisés :
 
 - Vérification des déplacements des joueurs
@@ -103,7 +103,7 @@ Ces problèmes ont été résolus progressivement avec des tests et des correcti
 
 ---
 
-## Cnonclusion : 
+## Conclusion : 
 Ce projet a permis de mettre en pratique la programmation orientée objet en Java ainsi que l’architecture MVC.
 
 Il pourrait être amélioré avec :
