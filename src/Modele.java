@@ -4,7 +4,7 @@ public class Modele extends Observable {
 
     protected final int longeur = 5, largeur = 5;
     private Case[][] terrain;
-    private double niveauTempete = 2;
+    private float niveauTempete = 2;
     private List<Runnable> listeners = new ArrayList<>();
 
 

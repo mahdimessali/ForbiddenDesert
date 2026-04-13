@@ -53,7 +53,7 @@ public class Joueur {
         if (c.estExploree()) return;
 
         c.explorer();
-        System.out.println("CASE EXPLOREE : " + x + "," + y);
+        System.out.println("CASE EXPLOREE : " + x + "," + y+ "  "+c.getZone());
         if (c.getZone() == Zone.oasis && !c.estMirage()) {
             for (Joueur j : joueurs) {
                 if (j.getX() == x && j.getY() == y) {

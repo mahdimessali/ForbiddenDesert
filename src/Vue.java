@@ -26,7 +26,7 @@ public class Vue extends JFrame {
 
         // 🎨 panneau principal
         DessinPanel panel = new DessinPanel();
-        panel.setPreferredSize(new Dimension(TAILLE * CELL_SIZE, TAILLE * CELL_SIZE));
+        panel.setPreferredSize(new Dimension(getPreferredSize()));
         panel.setFocusable(true);
         panel.requestFocusInWindow();
 
