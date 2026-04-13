@@ -28,69 +28,29 @@ Des énumérations sont utilisées pour organiser les types (Zone, Direction, Pi
 
 ## Diagramme de classe : classDiagram
 
-class Jeu {
-    +main()
-}
+```mermaid
+classDiagram
+    class Jeu
+    class Modele
+    class Vue
+    class Controleur
+    class Joueur
+    class Case
+    class Piece
+    class Zone
 
-class Modele {
-    -Case[][] terrain
-    -double niveauTempete
-    +getCase()
-    +tempeteSouffle()
-    +vagueChaleur()
-    +estPerdu()
-    +estGagne()
-}
+    Jeu --> Modele
+    Jeu --> Vue
+    Jeu --> Controleur
 
-class Case {
-    -int lig
-    -int col
-    -int sable
-    -Zone zone
-    -boolean exploree
-    -Piece piece
-    +ajouteSable()
-    +retireSable()
-    +explorer()
-}
+    Modele --> Case
+    Case --> Zone
+    Case --> Piece
 
-class Joueur {
-    -int x
-    -int y
-    -int eau
-    -List inventaire
-    +seDeplacer()
-    +explorer()
-    +creuser()
-    +ramasserPiece()
-}
-
-class Controleur {
-    -int joueurCourant
-    -int actions
-    +keyPressed()
-    +finTour()
-}
-
-class Vue {
-    +paintComponent()
-}
-
-class Piece {
-    MOTEUR
-    HELICE
-    GOUVERNAIL
-    CAPTEUR
-}
-
-class Zone {
-    neutre
-    oeil
-    crash
-    decollage
-    oasis
-    tunnel
-}
+    Controleur --> Joueur
+    Vue --> Joueur
+    Joueur --> Modele
+```
 
 Jeu --> Modele
 Jeu --> Vue
