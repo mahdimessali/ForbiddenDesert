@@ -42,6 +42,7 @@ public class Modele extends Observable {
         terrain[0][4].setPiece(Piece.HELICE);
         terrain[4][0].setPiece(Piece.GOUVERNAIL);
         terrain[4][4].setPiece(Piece.CAPTEUR);
+        terrain[2][3].setZone(Zone.oasis);
     }
 
     // ---------------- ACCÈS ----------------
