@@ -26,103 +26,85 @@ Des énumérations sont utilisées pour organiser les types (Zone, Direction, Pi
 
 ---
 
-## Diagramme de classe : 
-+-------------------+
-|       Jeu         |
-+-------------------+
-| main()            |
-+-------------------+
-          |
-          v
-+-------------------+         +-------------------+         +-------------------+
-|     Modele        |<>------>|       Case        |<>------>|       Zone        |
-+-------------------+         +-------------------+         +-------------------+
-| Case[][] terrain  |         | lig, col          |         | neutre            |
-| double tempete    |         | sable             |         | oeil              |
-| List listeners    |         | exploree          |         | crash             |
-| Map pièces        |         | Piece piece       |         | decollage         |
-+-------------------+         | boolean mirage    |         | oasis             |
-| getCase()         |         +-------------------+         | tunnel            |
-| tempeteSouffle()  |
-| vagueChaleur()    |
-| estPerdu()        |
-| estGagne()        |
-+-------------------+
+## Diagramme de classe : classDiagram
 
-          |
-          |
-          v
+class Jeu {
+    +main()
+}
 
-+-------------------+
-|      Joueur       |
-+-------------------+
-| int x, y          |
-| int eau           |
-| List inventaire   |
-| Role role         |
-+-------------------+
-| seDeplacer()      |
-| explorer()        |
-| creuser()         |
-| ramasserPiece()   |
-| perdreEau()       |
-+-------------------+
-          |
-          v
-+-------------------+
-|     Piece         |
-+-------------------+
-| MOTEUR            |
-| HELICE            |
-| GOUVERNAIL        |
-| CAPTEUR           |
-+-------------------+
+class Modele {
+    -Case[][] terrain
+    -double niveauTempete
+    +getCase()
+    +tempeteSouffle()
+    +vagueChaleur()
+    +estPerdu()
+    +estGagne()
+}
 
-          |
-          v
-+-------------------+
-|   Controleur      |
-+-------------------+
-| int joueurCourant |
-| int actions       |
-+-------------------+
-| keyPressed()      |
-| finTour()         |
-| actionsTempete()  |
-+-------------------+
+class Case {
+    -int lig
+    -int col
+    -int sable
+    -Zone zone
+    -boolean exploree
+    -Piece piece
+    +ajouteSable()
+    +retireSable()
+    +explorer()
+}
 
-          |
-          v
-+-------------------+
-|       Vue         |
-+-------------------+
-| JFrame            |
-| List joueurs      |
-| DessinPanel       |
-+-------------------+
-| paintComponent()  |
-+-------------------+
+class Joueur {
+    -int x
+    -int y
+    -int eau
+    -List inventaire
+    +seDeplacer()
+    +explorer()
+    +creuser()
+    +ramasserPiece()
+}
 
-          |
-          v
-+-------------------+
-|     Direction     |
-+-------------------+
-| haut              |
-| bas               |
-| gauche            |
-| droite            |
-+-------------------+
+class Controleur {
+    -int joueurCourant
+    -int actions
+    +keyPressed()
+    +finTour()
+}
 
-+-------------------+
-|       Role        |
-+-------------------+
-| NORMAL            |
-| ARCHEOLOGUE       |
-| EXPLORATEUR       |
-+-------------------+
+class Vue {
+    +paintComponent()
+}
 
----
+class Piece {
+    MOTEUR
+    HELICE
+    GOUVERNAIL
+    CAPTEUR
+}
+
+class Zone {
+    neutre
+    oeil
+    crash
+    decollage
+    oasis
+    tunnel
+}
+
+Jeu --> Modele
+Jeu --> Vue
+Jeu --> Controleur
+
+Modele --> Case
+Case --> Zone
+Case --> Piece
+
+Controleur --> Joueur
+Joueur --> Modele
+
+Vue --> Modele
+Vue --> Joueur
 
 ## Programmatin entre binome : 
 Le projet a été réalisé en binôme avec une répartition des tâches :
